@@ -1,0 +1,8 @@
+[build]
+builder = "RAILPACK"
+
+[deploy]
+startCommand = "python manage.py migrate && gunicorn --bind 0.0.0.0:$PORT leads_management.wsgi:application"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+MISE_PYTHON_GITHUB_ATTESTATIONS=false
